@@ -1,20 +1,62 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Host_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/bitstorm/SiteHeader";
+import { SiteFooter } from "@/components/bitstorm/SiteFooter";
+import { ThemeApplier } from "@/components/bitstorm/ThemeApplier";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const host = Host_Grotesk({
+  variable: "--font-host",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jbmono = JetBrains_Mono({
+  variable: "--font-jbmono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
+
+const SITE_URL = "https://abhinav-prabhakar.github.io/Bitstorm/";
 
 export const metadata: Metadata = {
-  title: "BITSAT Practice",
-  description: "A personal BITSAT practice application",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Bitstorm — BITSAT practice at real exam pace",
+    template: "%s · Bitstorm",
+  },
+  description:
+    "Practise BITSAT the way it is set: 130 questions in 180 minutes, +3 and −1. Timed practice, full mocks, a mistake book and analytics — free, no account.",
+  keywords: [
+    "BITSAT",
+    "bitsat mock test",
+    "BITS Pilani",
+    "physics chemistry maths practice",
+  ],
+  openGraph: {
+    title: "Bitstorm — BITSAT practice at real exam pace",
+    description:
+      "130 questions · 180 minutes · +3/−1. Timed practice, full mocks and a mistake book for BITSAT aspirants.",
+    url: SITE_URL,
+    siteName: "Bitstorm",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Bitstorm — BITSAT practice at real exam pace",
+    description:
+      "130 questions in 180 minutes. Practice, mocks, analytics and a mistake book.",
+  },
+  other: {
+    "page-type": "software",
+    "site-kind": "software",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -23,11 +65,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-950 text-slate-50 min-h-screen`}
-      >
-        {children}
+    <html
+      lang="en"
+      data-type="software"
+      data-radius="soft"
+      data-buttons="solid"
+      suppressHydrationWarning
+    >
+      <body className={`${host.variable} ${jbmono.variable} min-h-screen`}>
+        <ThemeApplier />
+        <SiteHeader />
+        <main className="pt-16">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

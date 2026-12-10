@@ -1,64 +1,217 @@
-# BITSAT Practice App
+<h1 align="center">Bitstorm ⚡</h1>
 
-A personal practice application for BITSAT exam preparation.
+<p align="center">130 questions. 180 minutes. No mercy. ⛈️</p>
 
-## Features
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square" alt="Next.js 15">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square" alt="Tailwind CSS v4">
+  <img src="https://img.shields.io/badge/Zustand-5-FF6B35?style=flat-square" alt="Zustand 5">
+  <img src="https://img.shields.io/badge/KaTeX-0.16-880E4F?style=flat-square" alt="KaTeX 0.16">
+  <a href="https://abhinav-prabhakar.github.io/Bitstorm/"><img src="https://img.shields.io/badge/GitHub_Pages-live-2ea44F?style=flat-square" alt="GitHub Pages live"></a>
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs welcome">
+</p>
 
-- Dark mode UI
-- LaTeX support for mathematical equations
-- Stopwatch with customizable time thresholds
-- Question filtering by subject, topic, and source
-- Daily goal tracking
-- Progress saving via localStorage
+<p align="center"><a href="https://abhinav-prabhakar.github.io/Bitstorm/">abhinav-prabhakar.github.io/Bitstorm</a></p>
 
-## Getting Started
+<p align="center">
+  <img src="assets/shots/01-hero.png" alt="Bitstorm home screen with practice modes, daily goal and streak" width="100%">
+</p>
 
-### Prerequisites
+## Practice flow
 
-- Node.js (v18 or higher recommended)
-- npm or yarn
+<p align="center">
+  <img src="assets/gifs/practice-flow.gif" alt="Animated walkthrough of answering a practice question and revealing its solution" width="100%">
+</p>
 
-### Installation
+## Screens
 
-1. Clone the repository
-```bash
-git clone https://github.com/yourusername/bitstorm.git
-cd bitstorm
+<table>
+  <tr>
+    <td align="center"><strong>Practice studio</strong><br><img src="assets/shots/02-practice.png" alt="Practice studio with subject, topic and difficulty filters and a per-question pace timer"></td>
+    <td align="center"><strong>Full mock exam</strong><br><img src="assets/shots/03-exam.png" alt="Full mock exam with question palette, section timer and scoring"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Analytics</strong><br><img src="assets/shots/04-analytics.png" alt="Analytics dashboard with accuracy by topic, activity heatmap and pace"></td>
+    <td align="center"><strong>Mistake book</strong><br><img src="assets/shots/05-mistakes.png" alt="Mistake Book list with retry controls"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Formula sheet</strong><br><img src="assets/shots/06-revision.png" alt="Formula Sheet revision view grouped by subject"></td>
+    <td align="center"><strong>On mobile</strong><br><img src="assets/shots/07-mobile.png" alt="Bitstorm practice screen on a mobile viewport"></td>
+  </tr>
+</table>
+
+## The paper
+
+| Section | Questions |
+| --- | ---: |
+| Physics | 30 |
+| Chemistry | 30 |
+| Mathematics (PCM) or Biology (PCB) | 40 |
+| English Proficiency | 10 |
+| Logical Reasoning | 20 |
+| **Total** | **130** |
+
+| Detail | Value |
+| --- | --- |
+| Time limit | 180 minutes |
+| Correct answer | +3 |
+| Wrong answer | −1 |
+| Streams | PCM and PCB mock papers |
+
+## Practice studio
+
+- Filter by **subject**, **topic** and **difficulty**
+- Per-question **pace timer** on every attempt
+- Instant answer check with a worked solution
+
+## Full mock exam
+
+- Full paper: **130 questions / 180 minutes / +3 −1**
+- **PCM and PCB** streams, section-wise scoring
+- Question palette with section navigation and flagging
+
+## Sprint and section drills
+
+- Short timed sprints when a full mock is too much
+- Section drills for one subject or topic at a time
+
+## Analytics
+
+- Accuracy by topic
+- Activity heatmap
+- Pace per question
+
+## Mistake book
+
+- Every wrong answer lands here automatically
+- Retry mistakes until they stick
+
+## Formula sheet
+
+- Quick revision sheets by subject
+- KaTeX-rendered formulae, zero clutter
+
+## Daily goal and streak
+
+- Set a daily question goal
+- Streak tracking to keep the chain alive
+
+## Import and export
+
+- Import your own questions as JSON (format below)
+- Export your progress
+
+## Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| `1–4` | Select answer option |
+| `← →` | Previous / next question |
+| `Space` | Toggle solution |
+| `F` | Flag for review |
+| `B` | Bookmark |
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 15 (App Router, static export) |
+| UI | React 19 + TypeScript |
+| Styling | Tailwind CSS v4 |
+| Components | shadcn/ui (Radix) |
+| State | Zustand with `localStorage` persistence |
+| Maths rendering | KaTeX via `react-markdown` / `rehype-katex` |
+| Icons | Lucide |
+| Hosting | GitHub Pages from `main` / `docs` |
+
+## Project structure
+
+```text
+Bitstorm/
+├── assets/
+│   ├── shots/          # README screenshots
+│   └── gifs/           # README animations
+├── docs/               # generated by build:pages, committed for Pages
+├── public/
+│   └── questions.json  # legacy 7-question set (bank lives in src/data/)
+├── src/
+│   ├── app/            # pages: home, practice, exam, analytics, mistakes, revision
+│   ├── components/bitstorm/  # header, footer, question card, practice studio
+│   ├── components/ui/  # shadcn/ui primitives
+│   ├── data/bank.json  # bundled 151-question bank
+│   ├── features/       # exam engine + palette, analytics charts, formulas
+│   ├── lib/            # types, bank helpers, stats
+│   └── store/          # Zustand store (persisted to localStorage)
+├── next.config.ts
+└── package.json
 ```
 
-2. Install dependencies
+## Run locally
+
 ```bash
 npm install --legacy-peer-deps
-# or
-yarn install --legacy-peer-deps
-```
-
-3. Run the development server
-```bash
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deployment on Vercel
+## Deploy on GitHub Pages
 
-The easiest way to deploy this app is to use the [Vercel Platform](https://vercel.com/).
+```bash
+npm run build:pages   # static export into docs/
+```
 
-1. Push your code to a GitHub repository
-2. Import the project in Vercel
-3. In the build settings, set the install command to:
-   ```
-   npm install --legacy-peer-deps
-   ```
-4. Deploy!
+1. Commit the generated `docs/` folder on `main` (keep `docs/.nojekyll` in place so `_next` assets are served as-is)
+2. Repo **Settings → Pages → Build and deployment → Deploy from a branch**
+3. Select branch `main`, folder `/docs`, and save
+4. Live at [https://abhinav-prabhakar.github.io/Bitstorm/](https://abhinav-prabhakar.github.io/Bitstorm/)
 
-## Technology Stack
+## Question format
 
-- Next.js 15
-- React 19
-- Tailwind CSS
-- shadcn/ui
-- Zustand for state management
-- KaTeX for LaTeX rendering
+Import expects a JSON array; inline maths uses KaTeX-friendly `$…$`:
+
+```json
+[
+  {
+    "id": "phy_kinematics_001",
+    "subject": "Physics",
+    "topic": "Kinematics",
+    "source": "Past Paper 2021",
+    "questionText": "A particle starts from rest and accelerates uniformly at $2\\text{ m/s}^2$ for $5$ seconds. What is its final velocity?",
+    "options": ["5 m/s", "10 m/s", "15 m/s", "20 m/s"],
+    "correctOptionIndex": 1,
+    "solution": "Using $v = u + at$ with $u = 0$, $a = 2$, $t = 5$: $v = 0 + (2)(5) = 10\\text{ m/s}$."
+  }
+]
+```
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | string | Unique per question |
+| `subject` | string | e.g. `Physics`, `Chemistry`, `Mathematics` |
+| `topic` | string | Chapter or topic within the subject |
+| `source` | string | e.g. past paper year |
+| `questionText` | string | Markdown with KaTeX maths |
+| `options` | string[] | Four options |
+| `correctOptionIndex` | number | 0-based index into `options` |
+| `solution` | string | Worked solution, KaTeX maths supported |
+
+## Roadmap
+
+- [x] Practice studio with filters and pace timer
+- [x] Full mock exam (PCM & PCB) with palette and section scoring
+- [x] Sprint and section drills
+- [x] Analytics: accuracy by topic, heatmap, pace
+- [x] Mistake Book with retry
+- [x] Formula Sheet revision
+- [x] Daily goal and streak
+- [x] Import your own questions (JSON) and export progress
+- [x] Keyboard shortcuts (`1–4`, arrows, `Space`, `F`, `B`)
+- [ ] Spaced repetition for the Mistake Book
+- [ ] PWA install and offline practice
+
+---
+
+<p align="center">Built by <a href="https://github.com/Abhinav-Prabhakar">Abhinav Prabhakar</a> · Maths by KaTeX · UI by shadcn/ui · Hosted on GitHub Pages</p>

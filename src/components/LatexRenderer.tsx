@@ -1,35 +1,25 @@
-'use client';
+"use client";
 
-import React from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkMath from 'remark-math';
-import rehypeKatex from 'rehype-katex';
-import 'katex/dist/katex.min.css';
+import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
+import { cn } from "@/lib/utils";
 
 interface LatexRendererProps {
   content: string;
   className?: string;
 }
 
+/** Renders question text with inline/block KaTeX ($...$ / $$...$$). */
 export function LatexRenderer({ content, className }: LatexRendererProps) {
-  // For inline math, we'll convert $...$ to proper math notation for remark-math
-  const processedContent = content
-    // Replace standalone dollar signs (not part of inline math) with text
-    .replace(/\$([^$\n]+?)\$/g, (match, p1) => {
-      // This is inline math: we'll prepare it for remark-math
-      return `$${p1}$`;
-    });
-
   return (
-    <div className={className}>
-      <ReactMarkdown
-        remarkPlugins={[remarkMath]}
-        rehypePlugins={[rehypeKatex]}
-      >
-        {processedContent}
+    <div className={cn("min-w-0 [&_p]:m-0 [&_p+p]:mt-2", className)}>
+      <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
+        {content}
       </ReactMarkdown>
     </div>
   );
 }
 
-export default LatexRenderer; 
+export default LatexRenderer;
