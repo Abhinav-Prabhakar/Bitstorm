@@ -148,9 +148,7 @@ export function ExamSetup({
                 <span className="mt-1 block text-sm text-neutral-400">
                   {option.meta}
                 </span>
-                <span className="mt-1 block text-sm text-neutral-400">
-                  {option.description}
-                </span>
+                <span className="sr-only">{option.description}</span>
               </button>
             );
           })}
@@ -187,9 +185,7 @@ export function ExamSetup({
               </button>
             ))}
           </div>
-          <p className="text-sm text-neutral-400">
-            PCM uses Mathematics. PCB uses Biology instead.
-          </p>
+          <p className="sr-only">PCM uses Mathematics. PCB uses Biology instead.</p>
         </div>
       )}
 

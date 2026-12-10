@@ -9,7 +9,9 @@ import {
   ChevronDown,
   CircleCheck,
   Flag,
+  Lightbulb,
   X,
+  XCircle,
 } from "lucide-react";
 import { usePracticeStore } from "@/store/practiceStore";
 import { getAllQuestions } from "@/lib/bank";
@@ -40,6 +42,7 @@ function RetryCard({
   const toggleBookmark = usePracticeStore((s) => s.toggleBookmark);
   const attempt = usePracticeStore((s) => s.attempts[question.id]);
   const [retryPick, setRetryPick] = useState<number | null>(null);
+  const [showSolution, setShowSolution] = useState(false);
 
   const retried = retryPick !== null;
   const retryCorrect = retried && retryPick === question.correctOptionIndex;
@@ -113,7 +116,7 @@ function RetryCard({
                       "border-border hover:-translate-y-px hover:border-[#1f6b3a]",
                     retried && isAnswer && "border-[#1f6b3a] bg-[#1f6b3a]/10",
                     retried && isPick && !isAnswer && "border-red-500 bg-red-500/10",
-                    retried && !isAnswer && !isPick && "border-border opacity-55",
+                    retried && !isAnswer && !isPick && "border-border text-muted-foreground",
                   )}
                 >
                   <span
@@ -158,8 +161,8 @@ function RetryCard({
             </p>
           )}
 
-          {question.solution && (
-            <div className="mt-4 rounded-xl border-l-4 border-[#1f6b3a] bg-muted/60 px-4 py-3.5 text-[15px] leading-7">
+          {showSolution && question.solution && (
+            <div className="mt-4 rounded-xl border border-[#1f6b3a]/30 bg-muted/60 px-4 py-3.5 text-[15px] leading-7">
               <LatexRenderer content={question.solution} />
             </div>
           )}
@@ -178,6 +181,22 @@ function RetryCard({
               <span className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#1f6b3a] dark:text-[#4ade80]">
                 <CircleCheck className="size-4" /> Mastered — out of the book
               </span>
+            )}
+            {question.solution && (
+              <Button
+                type="button"
+                variant="outline"
+                className="group min-h-11 gap-0 px-3 transition-all"
+                onClick={() => setShowSolution((v) => !v)}
+                aria-expanded={showSolution}
+                aria-label={showSolution ? "Hide solution" : "Show solution"}
+                title={showSolution ? "Hide solution" : "Show solution"}
+              >
+                <Lightbulb className="size-4 shrink-0" />
+                <span className="hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:ml-2 group-hover:max-w-32 group-hover:opacity-100 group-focus-within:ml-2 group-focus-within:max-w-32 group-focus-within:opacity-100 sm:inline-block">
+                  {showSolution ? "Hide solution" : "Show solution"}
+                </span>
+              </Button>
             )}
             <Button
               type="button"
@@ -242,7 +261,7 @@ export default function MistakesPage() {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         Every miss, kept here on purpose.
       </h1>
-      <p className="mt-3 leading-7 text-muted-foreground">
+      <p className="sr-only">
         Wrong answers collect themselves from practice and mocks. Retry them
         here until each one can be marked mastered.
       </p>
@@ -250,11 +269,11 @@ export default function MistakesPage() {
       <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Mistake book lists">
         {(
           [
-            ["mistakes", "Mistakes", stats.mistakes.length],
-            ["flagged", "Flagged", stats.flagged.length],
-            ["bookmarked", "Bookmarked", stats.bookmarked.length],
-          ] as [Tab, string, number][]
-        ).map(([value, label, count]) => (
+            ["mistakes", "Mistakes", stats.mistakes.length, XCircle],
+            ["flagged", "Flagged", stats.flagged.length, Flag],
+            ["bookmarked", "Bookmarked", stats.bookmarked.length, Bookmark],
+          ] as [Tab, string, number, typeof XCircle][]
+        ).map(([value, label, count, Icon]) => (
           <button
             key={value}
             type="button"
@@ -271,6 +290,7 @@ export default function MistakesPage() {
                 : "border-border bg-card hover:border-[#1f6b3a]",
             )}
           >
+            <Icon className="size-4 shrink-0" aria-hidden />
             {label}
             <span
               className={cn(

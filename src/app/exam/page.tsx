@@ -177,6 +177,62 @@ export default function ExamPage() {
     return () => window.clearInterval(id);
   }, [phase, endsAt, finish]);
 
+  // Mock-exam keyboard controls: answer, move, mark and clear without leaving the palette.
+  useEffect(() => {
+    if (phase !== "running") return;
+
+    function onKey(e: KeyboardEvent) {
+      const target = e.target as HTMLElement;
+      if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        target.tagName === "INPUT" ||
+        target.tagName === "SELECT" ||
+        target.tagName === "TEXTAREA" ||
+        target.isContentEditable ||
+        target.closest("dialog")
+      )
+        return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goto(indexRef.current + 1);
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goto(indexRef.current - 1);
+        return;
+      }
+
+      const q = paperRef.current?.questions[indexRef.current];
+      if (!q) return;
+      const lower = e.key.toLowerCase();
+      const numberOption = ["1", "2", "3", "4"].includes(e.key)
+        ? Number(e.key) - 1
+        : null;
+      const letterOption = ["a", "b", "c", "d"].includes(lower)
+        ? lower.charCodeAt(0) - "a".charCodeAt(0)
+        : null;
+      const option = numberOption ?? letterOption;
+
+      if (option !== null) {
+        e.preventDefault();
+        setAnswers((prev) => ({ ...prev, [q.id]: option }));
+      } else if (lower === "m") {
+        e.preventDefault();
+        setMarked((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        setAnswers((prev) => ({ ...prev, [q.id]: null }));
+      }
+    }
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, goto]);
+
   const paletteSections = useMemo(() => {
     if (!paper) return [];
     return paper.sections.map((s) => ({
@@ -222,7 +278,7 @@ export default function ExamPage() {
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             The whole paper, before the day.
           </h1>
-          <p className="mt-3 leading-7 text-muted-foreground">
+          <p className="sr-only">
             One global clock, free navigation across sections, +3 for a
             correct answer and −1 for a wrong one — exactly as the
             BITSAT-2026 brochure sets it.
@@ -231,7 +287,7 @@ export default function ExamPage() {
         <div className="mt-8 max-w-3xl">
           <ExamSetup subjects={subjects} onStart={startExam} />
         </div>
-        <p className="mt-5 max-w-2xl text-sm leading-6 text-muted-foreground">
+        <p className="sr-only">
           Full mocks draw up to 130 questions from the 151-question bank, so
           a PCM paper is complete and a PCB paper is bank-limited until more
           Biology questions land. Wrong answers from a mock go straight to
@@ -510,6 +566,7 @@ export default function ExamPage() {
                         type="button"
                         role="radio"
                         aria-checked={isPicked}
+                        aria-keyshortcuts={`${i + 1} ${LETTERS[i].toLowerCase()}`}
                         onClick={() =>
                           setAnswers((prev) => ({
                             ...prev,
@@ -547,6 +604,7 @@ export default function ExamPage() {
                   <button
                     type="button"
                     aria-pressed={!!marked[current.id]}
+                    aria-keyshortcuts="m"
                     onClick={() =>
                       setMarked((prev) => ({
                         ...prev,
@@ -578,7 +636,10 @@ export default function ExamPage() {
                         <Eraser className="size-4" /> Clear answer
                       </button>
                     )}
-                  <span className="ml-auto font-mono text-xs text-muted-foreground tabular-nums">
+                  <span className="ml-auto hidden font-mono text-[11px] text-muted-foreground xl:inline">
+                    1–4 answer · ←/→ move · M mark · ⌫ clear
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums xl:ml-3">
                     {formatClock(times[current.id] ?? 0)} on this question
                   </span>
                 </div>
@@ -589,6 +650,7 @@ export default function ExamPage() {
                   variant="outline"
                   className="min-h-11"
                   disabled={index <= 0}
+                  aria-keyshortcuts="ArrowLeft"
                   onClick={() => goto(index - 1)}
                 >
                   <ArrowLeft className="size-4" /> Previous
@@ -600,6 +662,7 @@ export default function ExamPage() {
                   type="button"
                   className="min-h-11 bg-[#1f6b3a] text-white hover:bg-[#185631]"
                   disabled={index >= paper.totalQuestions - 1}
+                  aria-keyshortcuts="ArrowRight"
                   onClick={() => goto(index + 1)}
                 >
                   Next <ArrowRight className="size-4" />
@@ -617,14 +680,17 @@ export default function ExamPage() {
               onJump={goto}
             />
           </div>
-          <p className="text-sm leading-6 text-muted-foreground">
+          <p className="sr-only">
             Free navigation, like the real paper: jump anywhere from the
             palette, change any answer, and submit when the clock — or you —
-            says stop.{" "}
-            <Link href="/practice" className="font-medium text-[#1f6b3a] underline-offset-4 hover:underline dark:text-[#4ade80]">
-              Back to practice
-            </Link>
+            says stop.
           </p>
+          <Link
+            href="/practice"
+            className="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-[#1f6b3a] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-[#4ade80]"
+          >
+            Back to practice
+          </Link>
         </aside>
       </div>
     </div>

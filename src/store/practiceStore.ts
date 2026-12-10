@@ -77,7 +77,7 @@ interface PracticeState {
   dailyGoal: number;
   paceSec: number;
   targetDate: string;
-  theme: "light" | "dark";
+  theme: "system" | "light" | "dark";
 
   rebuildQueue: (seed?: number) => void;
   setFilters: (patch: Partial<FiltersState>) => void;
@@ -92,7 +92,7 @@ interface PracticeState {
   setDailyGoal: (n: number) => void;
   setPaceSec: (n: number) => void;
   setTargetDate: (iso: string) => void;
-  setTheme: (t: "light" | "dark") => void;
+  setTheme: (t: "system" | "light" | "dark") => void;
   importQuestions: (qs: Question[]) => number;
   clearCustom: () => void;
   recordMock: (
@@ -131,7 +131,7 @@ export const usePracticeStore = create<PracticeState>()(
       dailyGoal: 20,
       paceSec: 90,
       targetDate: "",
-      theme: "light",
+      theme: "system",
 
       rebuildQueue: (seed) => {
         const s = get();

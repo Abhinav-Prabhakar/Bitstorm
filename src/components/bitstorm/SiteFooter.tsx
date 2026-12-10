@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Zap } from "lucide-react";
+import { ShieldCheck, Zap } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#0a0a0a] text-[#f8f8f8]">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+    <footer className="closing bg-[#0a0a0a] text-[#f8f8f8]">
+      <div className="wrap pt-12 pb-20">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-6">
+        <div className="md:col-span-3">
           <div className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-lg bg-[#1f6b3a] text-white">
               <Zap className="size-5" strokeWidth={2.4} />
@@ -14,17 +15,17 @@ export function SiteFooter() {
               Bitstorm
             </span>
           </div>
-          <p className="mt-4 max-w-xs text-sm leading-6 text-[#a3a3a3]">
+          <p className="mt-3 max-w-xs text-sm leading-6 text-[#a3a3a3]">
             BITSAT practice at real exam pace — 130 questions, 180 minutes,
             +3 and −1. Your progress never leaves this browser.
           </p>
         </div>
 
-        <nav aria-label="Study">
-          <h2 className="font-mono text-xs tracking-widest text-[#939393]">
+        <nav aria-label="Study" className="md:col-span-3">
+          <h3 className="font-mono text-xs tracking-widest text-[#939393]">
             STUDY
-          </h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          </h3>
+          <ul className="mt-2 space-y-0.5 text-sm">
             {[
               ["/practice", "Practice studio"],
               ["/exam", "Mock exam"],
@@ -35,7 +36,7 @@ export function SiteFooter() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="inline-flex min-h-8 items-center text-[#d4d4d4] underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex min-h-11 items-center text-[#d4d4d4] underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   {label}
                 </Link>
@@ -44,11 +45,29 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <div>
-          <h2 className="font-mono text-xs tracking-widest text-[#939393]">
+        <div className="md:col-span-3">
+          <h3 className="font-mono text-xs tracking-widest text-[#939393]">
             THE PAPER
-          </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-[#d4d4d4]">
+          </h3>
+          <div aria-hidden className="mt-4 flex h-3 overflow-hidden rounded-full">
+            {[
+              { label: "Physics 30", value: 30, color: "#1f6b3a" },
+              { label: "Chemistry 30", value: 30, color: "#0f766e" },
+              { label: "English + Reasoning 30", value: 30, color: "#b45309" },
+              { label: "Maths or Biology 40", value: 40, color: "#14532d" },
+            ].map((seg) => (
+              <span
+                key={seg.label}
+                title={seg.label}
+                className="h-full"
+                style={{ flexGrow: seg.value, backgroundColor: seg.color }}
+              />
+            ))}
+          </div>
+          <p className="mt-2.5 font-mono text-[11px] tracking-widest text-[#939393]">
+            130 QUESTIONS · 180 MIN · 390 MARKS
+          </p>
+          <ul className="sr-only">
             <li>Physics · 30 questions</li>
             <li>Chemistry · 30 questions</li>
             <li>English + Reasoning · 30</li>
@@ -57,18 +76,21 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <h2 className="font-mono text-xs tracking-widest text-[#939393]">
+        <div className="md:col-span-3">
+          <h3 className="font-mono text-xs tracking-widest text-[#939393]">
             ON THIS DEVICE
-          </h2>
-          <p className="mt-4 text-sm leading-6 text-[#d4d4d4]">
+          </h3>
+          <p className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm text-[#d4d4d4]">
+            <ShieldCheck className="size-4 shrink-0 text-[#4ade80]" aria-hidden />
+            Local-only storage
+          </p>
+          <p className="sr-only">
             Attempts, streaks and imported questions are stored only in your
             browser. Export them any time from the practice studio.
           </p>
         </div>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="wrap flex flex-col gap-1 py-5 text-xs text-[#939393] sm:flex-row sm:items-center sm:justify-between">
+        </div>
+        <div className="flex flex-col gap-1 pt-6 text-xs text-[#939393] sm:flex-row sm:items-center sm:justify-between">
           <span>Bitstorm — original practice material, not BITS Pilani papers.</span>
           <span>Pattern per the official BITSAT-2026 brochure.</span>
         </div>

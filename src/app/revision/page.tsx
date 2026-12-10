@@ -1,12 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Atom, Dna, FlaskConical, LayoutGrid, Search, Sigma, SpellCheck2 } from "lucide-react";
 import { formulas, type FormulaSubject } from "@/features/revision/formulas";
 import { LatexRenderer } from "@/components/LatexRenderer";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+
+const SUBJECT_ICONS: Record<string, typeof Atom> = {
+  All: LayoutGrid,
+  Physics: Atom,
+  Chemistry: FlaskConical,
+  Mathematics: Sigma,
+  Biology: Dna,
+  English: SpellCheck2,
+};
 
 const SUBJECTS: ("All" | FormulaSubject)[] = [
   "All",
@@ -40,14 +49,14 @@ export default function RevisionPage() {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         The night-before pile, sorted.
       </h1>
-      <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
+      <p className="sr-only">
         One card per formula behind the bank — search it, filter it, read
         the one-line note and move on.
       </p>
 
       <div className="mt-8 flex flex-col gap-4">
         <div className="grid max-w-md gap-1.5">
-          <Label htmlFor="formula-search" className="text-[13px] font-medium">
+          <Label htmlFor="formula-search" className="sr-only">
             Search formulas
           </Label>
           <div className="relative">
@@ -63,7 +72,9 @@ export default function RevisionPage() {
         </div>
 
         <div className="flex flex-wrap gap-2" role="group" aria-label="Subject">
-          {SUBJECTS.map((s) => (
+          {SUBJECTS.map((s) => {
+            const Icon = SUBJECT_ICONS[s];
+            return (
             <button
               key={s}
               type="button"
@@ -76,12 +87,14 @@ export default function RevisionPage() {
                   : "border-border bg-card hover:border-[#1f6b3a]",
               )}
             >
+              <Icon className="mr-1.5 size-4 shrink-0" aria-hidden />
               {s}
             </button>
-          ))}
+            );
+          })}
         </div>
 
-        <p className="font-mono text-xs text-muted-foreground" role="status">
+        <p className="sr-only" role="status">
           {filtered.length} of {formulas.length} formulas
         </p>
       </div>

@@ -86,7 +86,7 @@ function buttonClassName(
   } else if (status === 'answered') {
     state = 'bg-[#1f6b3a] text-white hover:bg-[#185631]';
   } else if (status === 'marked') {
-    state = 'bg-amber-400 text-neutral-950 hover:bg-amber-300';
+    state = 'bg-amber-400 text-amber-950 hover:bg-amber-300';
   } else {
     state =
       'bg-neutral-800 text-neutral-200 ring-1 ring-inset ring-neutral-700 hover:bg-neutral-700';

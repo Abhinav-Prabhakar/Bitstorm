@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Download, FileUp, Trash2 } from "lucide-react";
+import { ChevronDown, Download, FileUp, Trash2 } from "lucide-react";
 import { usePracticeStore } from "@/store/practiceStore";
 import { parseImportedQuestions } from "@/lib/bank";
 import { Button } from "@/components/ui/button";
@@ -85,8 +85,11 @@ export function DataTools() {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
-      <h2 className="text-[15px] font-semibold">Your questions, your data</h2>
+    <details className="group rounded-2xl border border-border bg-card p-5">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-md text-[15px] font-semibold focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+        <span>Your questions, your data</span>
+        <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
       <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
         Drop in a JSON question set in the documented format and it joins the
         studio instantly. Everything stays in this browser.
@@ -174,6 +177,6 @@ export function DataTools() {
           {msg}
         </p>
       )}
-    </div>
+    </details>
   );
 }

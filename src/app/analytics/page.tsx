@@ -84,7 +84,7 @@ export default function AnalyticsPage() {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         Where the marks are leaking.
       </h1>
-      <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
+      <p className="sr-only">
         Accuracy by topic, pace by question, and the days you actually
         showed up — all from your own attempts on this device.
       </p>
@@ -152,9 +152,7 @@ export default function AnalyticsPage() {
                   <p className="mt-3 text-3xl font-semibold tracking-tight tabular-nums">
                     {card.value}
                   </p>
-                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                    {card.sub}
-                  </p>
+                  <p className="sr-only">{card.sub}</p>
                 </section>
               );
             })}
@@ -205,7 +203,7 @@ export default function AnalyticsPage() {
               className="rounded-2xl border border-border bg-card p-6"
             >
               <h2 className="text-lg font-semibold">Accuracy by topic</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="sr-only">
                 Weak topics sit at the top of each subject. Anything under
                 40% goes to the front of your next set.
               </p>
@@ -236,9 +234,7 @@ export default function AnalyticsPage() {
               className="rounded-2xl border border-border bg-card p-6"
             >
               <h2 className="text-lg font-semibold">Study days</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Questions answered per day, last 12 weeks.
-              </p>
+              <p className="sr-only">Questions answered per day, last 12 weeks.</p>
               <div className="mt-5 overflow-x-auto">
                 <ActivityHeatmap days={heatDays} weeks={12} />
               </div>
@@ -249,7 +245,7 @@ export default function AnalyticsPage() {
               className="rounded-2xl border border-border bg-card p-6"
             >
               <h2 className="text-lg font-semibold">Pace, question by question</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="sr-only">
                 Seconds per answer for your last {pacePoints.length}{" "}
                 questions. The dashed line is 1.25× your median pace (
                 {paceThreshold}s).

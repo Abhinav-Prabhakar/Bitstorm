@@ -63,10 +63,19 @@ export function QuestionCard({
     function onKey(e: KeyboardEvent) {
       const target = e.target as HTMLElement;
       if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
         target.tagName === "INPUT" ||
         target.tagName === "SELECT" ||
         target.tagName === "TEXTAREA" ||
-        target.isContentEditable
+        target.isContentEditable ||
+        target.closest("dialog")
+      )
+        return;
+      if (
+        (e.key === " " || e.key === "Spacebar") &&
+        target.closest("button, a, [role='radio']")
       )
         return;
       if (["1", "2", "3", "4"].includes(e.key) && !answered) {
@@ -138,9 +147,7 @@ export function QuestionCard({
       </div>
 
       <div className="px-5 py-6 sm:px-7">
-        <p className="text-[11px] font-mono tracking-widest text-muted-foreground">
-          {question.source.toUpperCase()}
-        </p>
+        <p className="sr-only">{question.source}</p>
         <h2 className="mt-2 text-lg leading-8 font-medium text-pretty sm:text-xl sm:leading-9">
           <LatexRenderer content={question.questionText} />
         </h2>
@@ -167,6 +174,7 @@ export function QuestionCard({
                   )
                 }
                 aria-pressed={selected === i}
+                aria-keyshortcuts={String(i + 1)}
                 aria-label={`Option ${LETTERS[i]}: choose this answer`}
                 className={cn(
                   "group flex min-h-12 w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-[15px] leading-6 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -176,7 +184,7 @@ export function QuestionCard({
                     "border-[#1f6b3a] bg-[#1f6b3a]/10 text-foreground",
                   state === "wrong" &&
                     "border-red-500 bg-red-500/10 text-foreground",
-                  state === "dim" && "border-border opacity-55",
+                  state === "dim" && "border-border text-muted-foreground",
                   answered && "cursor-default",
                 )}
               >
@@ -221,7 +229,7 @@ export function QuestionCard({
         )}
 
         {showSolution && question.solution && (
-          <div className="mt-5 rounded-xl border-l-4 border-[#1f6b3a] bg-muted/60 px-4 py-4">
+          <div className="mt-5 rounded-xl border border-[#1f6b3a]/30 bg-muted/60 px-4 py-4">
             <h3 className="flex items-center gap-1.5 font-mono text-[11px] tracking-widest text-muted-foreground">
               <Lightbulb className="size-3.5" /> SOLUTION
             </h3>
@@ -237,38 +245,53 @@ export function QuestionCard({
           type="button"
           onClick={() => setShowSolution((v) => !v)}
           aria-expanded={showSolution}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          aria-keyshortcuts="Space"
+          aria-label={showSolution ? "Hide solution" : "Show solution"}
+          title={showSolution ? "Hide solution (Space)" : "Show solution (Space)"}
+          className="group inline-flex min-h-11 items-center justify-center gap-0 rounded-md border border-border px-3 text-sm font-medium transition-all hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-          <Lightbulb className="size-4" />
-          {showSolution ? "Hide solution" : "Show solution"}
+          <Lightbulb className="size-4 shrink-0" />
+          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:ml-2 group-hover:max-w-36 group-hover:opacity-100 group-focus-within:ml-2 group-focus-within:max-w-36 group-focus-within:opacity-100 sm:inline-block">
+            {showSolution ? "Hide solution" : "Show solution"}
+          </span>
         </button>
         <button
           type="button"
           onClick={() => onToggleFlag(question.id)}
           aria-pressed={!!attempt?.flagged}
+          aria-keyshortcuts="f"
+          aria-label={attempt?.flagged ? "Unflag this question" : "Flag this question"}
+          title={attempt?.flagged ? "Flagged (F)" : "Flag it (F)"}
           className={cn(
-            "inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+            "group inline-flex min-h-11 items-center justify-center gap-0 rounded-md border px-3 text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
             attempt?.flagged
               ? "border-amber-500/60 bg-amber-500/10 text-amber-700 dark:text-amber-300"
               : "border-border hover:bg-accent",
           )}
         >
-          <Flag className="size-4" />
-          {attempt?.flagged ? "Flagged" : "Flag it"}
+          <Flag className="size-4 shrink-0" />
+          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:ml-2 group-hover:max-w-24 group-hover:opacity-100 group-focus-within:ml-2 group-focus-within:max-w-24 group-focus-within:opacity-100 sm:inline-block">
+            {attempt?.flagged ? "Flagged" : "Flag it"}
+          </span>
         </button>
         <button
           type="button"
           onClick={() => onToggleBookmark(question.id)}
           aria-pressed={!!attempt?.bookmarked}
+          aria-keyshortcuts="b"
+          aria-label={attempt?.bookmarked ? "Remove bookmark" : "Bookmark this question"}
+          title={attempt?.bookmarked ? "Bookmarked (B)" : "Bookmark (B)"}
           className={cn(
-            "inline-flex min-h-11 items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+            "group inline-flex min-h-11 items-center justify-center gap-0 rounded-md border px-3 text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
             attempt?.bookmarked
               ? "border-[#1f6b3a] bg-[#1f6b3a]/10 text-[#1f6b3a] dark:text-[#4ade80]"
               : "border-border hover:bg-accent",
           )}
         >
-          <Bookmark className="size-4" />
-          {attempt?.bookmarked ? "Bookmarked" : "Bookmark"}
+          <Bookmark className="size-4 shrink-0" />
+          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-200 group-hover:ml-2 group-hover:max-w-32 group-hover:opacity-100 group-focus-within:ml-2 group-focus-within:max-w-32 group-focus-within:opacity-100 sm:inline-block">
+            {attempt?.bookmarked ? "Bookmarked" : "Bookmark"}
+          </span>
         </button>
         <span className="ml-auto hidden font-mono text-[11px] text-muted-foreground md:inline">
           1–4 answer · Space solution · F flag · B bookmark

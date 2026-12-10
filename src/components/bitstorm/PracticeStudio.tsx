@@ -54,7 +54,7 @@ function Field({
 }) {
   return (
     <div className="grid gap-1.5">
-      <Label htmlFor={id} className="text-[13px] font-medium">
+      <Label htmlFor={id} className="sr-only">
         {label}
       </Label>
       {children}
@@ -148,14 +148,25 @@ export function PracticeStudio() {
     function onKey(e: KeyboardEvent) {
       const t = e.target as HTMLElement;
       if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
         t.tagName === "INPUT" ||
         t.tagName === "SELECT" ||
         t.tagName === "TEXTAREA" ||
-        t.isContentEditable
+        t.isContentEditable ||
+        t.closest("dialog") ||
+        t.closest('[role="combobox"], [role="listbox"]')
       )
         return;
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        next();
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prev();
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -172,7 +183,7 @@ export function PracticeStudio() {
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
           One question at a time, against the clock.
         </h1>
-        <p className="mt-3 leading-7 text-muted-foreground">
+        <p className="sr-only">
           Filter by subject, topic and difficulty, then answer under a pace
           target. Every miss lands in your mistake book.
         </p>
@@ -418,7 +429,7 @@ export function PracticeStudio() {
             <h2 className="flex items-center gap-2 text-[15px] font-semibold">
               <Timer className="size-4 text-[#1f6b3a]" /> Pace target
             </h2>
-            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+            <p className="sr-only">
               The pill on each question turns amber past this and red past
               1.5×. In the real paper you have about 83 seconds per question.
             </p>
@@ -503,7 +514,7 @@ export function PracticeStudio() {
                   );
                 })}
               </div>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">
+              <p className="sr-only">
                 Green is correct, red is wrong, an amber ring means flagged.
                 The outlined tile is where you are.
               </p>

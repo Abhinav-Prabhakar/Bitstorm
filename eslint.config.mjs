@@ -19,6 +19,7 @@ const eslintConfig = [
       "node_modules/**",
       ".agents/**",
       ".taste-skill/**",
+      "public/assets/**",
     ],
   },
 ];

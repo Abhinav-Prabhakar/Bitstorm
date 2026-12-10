@@ -11,10 +11,11 @@
   (Host Grotesk + JetBrains Mono). Radius: soft.
 */
 :root {
+  color-scheme: light;
   --p-bg: #f8f8f8;
   --p-surface: #eeeeee;
   --p-ink: #0a0a0a;
-  --p-muted: #5f5f5f;
+  --p-muted: #4f4f4f;
   --p-accent: #1f6b3a;
   --p-accent-ink: #ffffff;
   --p-inv-bg: #0a0a0a;
@@ -35,7 +36,7 @@
   --secondary: #eeeeee;
   --secondary-foreground: #0a0a0a;
   --muted: #eeeeee;
-  --muted-foreground: #5f5f5f;
+  --muted-foreground: #4d4d4d;
   --accent: #e7f2ea;
   --accent-foreground: #14532d;
   --destructive: #dc2626;
@@ -50,6 +51,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #f8f8f8;
   --card: #171717;
@@ -120,11 +122,18 @@
     @apply border-border outline-ring/50;
   }
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
   }
   ::selection {
     background: #1f6b3a;
@@ -132,18 +141,32 @@
   }
 }
 
+/* Strong focus ring everywhere, incl. controls that also carry Tailwind ring utilities. */
+:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+/* Liquid-type headline stays below the h1 scale (moment.css sets poster sizes). */
+h2.mo-lt__type {
+  font-size: clamp(38px, 5vw, 56px) !important;
+  line-height: 1.08 !important;
+}
+
 /* Landing sections are exactly one (or two) screens tall (Taste layout system). */
 .screen-sec {
-  height: calc(var(--h, 1) * 100svh);
+  min-height: calc(var(--h, 1) * 100svh);
 }
 @media (max-width: 639px) {
   .screen-sec {
-    height: calc(var(--hm, var(--h, 1)) * 100svh);
+    min-height: calc(var(--hm, var(--h, 1)) * 100svh);
+  }
+  .screen-sec.sec-stack {
+    --hm: 1;
   }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .screen-sec {
-    height: calc(var(--hh, var(--h, 1)) * 100svh);
+    min-height: calc(var(--hh, var(--h, 1)) * 100svh);
   }
 }
 .sec-stack {
@@ -153,17 +176,26 @@
   --hh: 2;
 }
 
-/* One content column used by every screen: equal left and right edges. */
+/* One content column used by every screen: equal left and right edges.
+   Gutter sits outside the width (Taste system.css .wrap), so text starts
+   on the wrap's own edge lines. */
+:root {
+  --gut: 20px;
+}
+@media (min-width: 640px) {
+  :root {
+    --gut: 48px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gut: 80px;
+  }
+}
 .wrap {
   margin-inline: auto;
-  width: 100%;
-  max-width: 1280px;
-  padding-inline: 20px;
-}
-@media (min-width: 768px) {
-  .wrap {
-    padding-inline: 32px;
-  }
+  width: min(100% - 2 * var(--gut), 1280px);
+  padding-inline: 0;
 }
 
 /* Hero entrance (Taste motion layer): plays once on load, rest under reduced motion. */
@@ -188,28 +220,6 @@
 }
 [data-enter="4"] {
   animation-delay: 0.24s;
-}
-
-/* Dealt moment: cursor spotlight inside the app frame (pointer-driven, pauses for reduced motion). */
-.spotlight {
-  position: relative;
-}
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 40%),
-    rgb(46 158 87 / 0.16),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.spotlight:hover::after {
-  opacity: 1;
 }
 
 /* Hover micro-interactions: cards lift 2px, buttons step. */
@@ -238,8 +248,5 @@
   }
   .lift:hover {
     transform: none;
-  }
-  .spotlight::after {
-    display: none;
   }
 }
